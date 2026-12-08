@@ -1,0 +1,64 @@
+:root {
+  --bg: #f7f8f5;
+  --surface: #ffffff;
+  --surface-soft: #f0f3ed;
+  --text: #142018;
+  --muted: #69736d;
+  --line: #dfe4dd;
+  --nav: rgba(255, 255, 255, 0.92);
+  --accent: #79bd31;
+  --accent-dark: #1c341f;
+  --shadow: 0 14px 45px rgba(31, 49, 34, 0.08);
+}
+
+
+:root[data-theme='dark'] {
+  --bg: #0d100e;
+  --surface: #141815;
+  --surface-soft: #1a201b;
+  --text: #eff4ee;
+  --muted: #8c9690;
+  --line: #29302b;
+  --nav: rgba(13, 16, 14, 0.92);
+  --accent: #9ddd50;
+  --accent-dark: #d9f7b7;
+  --shadow: 0 14px 45px rgba(0, 0, 0, 0.35);
+}
+
+body{
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  z-index: 1000;
+  border-bottom: 3px solid var(--line);
+  position: sticky;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  /* mobile device freindly */
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.brand_text {
+  color: var(--text);
+}
+
+.brand_pulse {
+  color: var(--accent);
+}
+
+.nav_middle_links {
+  display: flex;
+}
