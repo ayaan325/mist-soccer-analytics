@@ -1,15 +1,21 @@
-// temporary button to toggle light/dark mode, note it is Ai generated but I will learn how to actaully code it myself later on:
-const toggleBtn = document.getElementById('theme-toggle');
+let darkMode = localStorage.getItem('darkMode')
+const themeSwitch = document.getElementById('theme_switch')
 
-toggleBtn.addEventListener('click', () => {
-  const html = document.documentElement;
-  const isDark = html.getAttribute('data-theme') === 'dark';
+const enableDarkmode = () => {
+  document.body.classList.add('darkMode')
+  localStorage.setItem('darkMode', 'active')
+}
 
-  if (isDark) {
-    html.removeAttribute('data-theme');
-    toggleBtn.textContent = '🌙 Toggle Dark Mode';
-  } else {
-    html.setAttribute('data-theme', 'dark');
-    toggleBtn.textContent = '☀️ Toggle Light Mode';
-  }
-});
+const disableDarkmode = () => {
+  document.body.classList.remove('darkMode')
+  localStorage.setItem('darkMode', null)
+}
+
+if(darkMode === "active") enableDarkmode()
+
+// this is a if, else statment, just shorter way to write it.
+themeSwitch.addEventListener("click", () => {
+  darkMode = localStorage.getItem('darkMode')
+  darkMode !== "active" ? enableDarkmode() : disableDarkmode()
+})
+
