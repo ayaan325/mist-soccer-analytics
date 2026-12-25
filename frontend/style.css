@@ -1,5 +1,7 @@
 
 :root {
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --bg: #f7f8f5;
   --surface: #ffffff;
   --surface-soft: #f0f3ed;
@@ -26,10 +28,6 @@
   --shadow: 0 14px 45px rgba(0, 0, 0, 0.35);
 }
 
-* {
-  outline: 1px solid red
-}
-
 body{
   display: flex;
   flex-direction: column;
@@ -37,6 +35,15 @@ body{
   min-height: 100dvh;
   background-color: var(--bg);
   color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .brand_text, .brand_text_2 {
+  font-family: var(--font-heading);
+}
+
+button, input, select {
+  font-family: inherit;
 }
 
 .navbar {
@@ -47,7 +54,7 @@ body{
   z-index: 1000;
   border-bottom: 3px solid var(--line);
   position: sticky;
-  /* mobile device freindly */
+  /* for responsivness */
   flex-wrap: wrap;
 }
 
@@ -56,7 +63,7 @@ body{
   display: flex;
   align-items: center;
   justify-self: start;
-  gap: 10px;
+  gap: 3px;
   text-decoration: none;
   font-weight: 800;
   font-size: 1.25rem;
@@ -79,8 +86,8 @@ body{
 }
 
 #theme_switch{
-  height: 50px;
-  width: 50px;
+  height: 30px;
+  width: 30px;
   padding: 0;
   border-radius: 50%;
   background-color: var(--bg);
@@ -102,13 +109,59 @@ body{
   fill: var(--text);
 }
 
-.nav_right{
-  justify-self: end;
+.log_in,
+.sign_up{
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
 }
+
+.sign_up:hover {
+  color: var(--accent);
+}
+
+.log_in{
+  display: inline-block;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background-color: var(--accent-dark);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.log_in:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.nav_right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 20px;
+}
+
+
 
 .footer {
   display: flex;
   margin-top: auto;
+  align-items: center; 
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-top: 3px solid var(--line);
+  position: sticky;
+  /* mobile device freindly */
+  flex-wrap: wrap;
+}
+
+.copy_right {
+  margin-left: auto;
 }
 
 
