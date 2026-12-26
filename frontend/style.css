@@ -1,3 +1,6 @@
+html {
+  scroll-behavior: smooth;
+}
 
 :root {
   --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -46,7 +49,7 @@ button, input, select {
   font-family: inherit;
 }
 
-.navbar {
+.header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center; 
@@ -126,7 +129,7 @@ button, input, select {
   display: inline-block;
   padding: 0.55rem 1.35rem;
   border-radius: 999px;
-  background-color: var(--accent-dark);
+  background-color: var(--text);
   color: var(--bg);
   text-decoration: none;
   font-weight: 600;
@@ -134,7 +137,20 @@ button, input, select {
   transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
-.log_in:hover {
+.btn_hero{
+  display: inline-block;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background-color: white;
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.log_in:hover,
+.btn_hero:hover {
   opacity: 0.9;
   transform: translateY(-1px);
 }
@@ -146,7 +162,47 @@ button, input, select {
   gap: 20px;
 }
 
+.hero {
+  position: relative;
+  height: 560px;
+  padding: 4.5rem 3rem;
+  display: flex;
+  align-items: center;
+  background-image:
+    linear-gradient(90deg, rgba(10, 15, 12, 0.92) 0%, rgba(10, 15, 12, 0.65) 55%, rgba(10, 15, 12, 0.35) 100%),
+    url('hero-soccer.png');
+  background-size: cover;
+  background-position: center top;
+  color: #ffffff;
+}
 
+.status_dot {
+ display: inline-flex;
+ align-items: center;
+ width: 10px;
+ height: 10px;
+ background-color: var(--accent);
+ border-radius: 50%;
+ margin-right: 8px;
+ vertical-align: middle;
+ animation: radar_pulse 1.5s infinite;
+}
+
+@keyframes radar_pulse{
+ 0% {
+ box-shadow: 0 0 0 0 rgba(121, 189, 49, 0.75);
+ }
+ 70% {
+ box-shadow: 0 0 0 10px rgba(0, 245, 212, 0);
+ }
+ 100% {
+ box-shadow: 0 0 0 0 rgba(0, 245, 212, 0);
+ }
+}
+
+.darkMode .status_dot{
+  background-color: var(--accent-dark);
+}
 
 .footer {
   display: flex;
